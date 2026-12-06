@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Solve Day 7, Part 2: Bridge Repair."""
 
-from typing import List, Tuple
 
-
-def parse_line(line: str) -> Tuple[int, List[int]]:
+def parse_line(line: str) -> tuple[int, list[int]]:
     """Parse a line into test value and list of numbers.
 
     Input format: "123: 1 2 3"
@@ -21,7 +19,7 @@ def concat(a: int, b: int) -> int:
     return int(str(a) + str(b))
 
 
-def evaluate_left_to_right(numbers: List[int], operators: List[str]) -> int:
+def evaluate_left_to_right(numbers: list[int], operators: list[str]) -> int:
     """Evaluate numbers with operators from left to right.
 
     Args:
@@ -42,7 +40,7 @@ def evaluate_left_to_right(numbers: List[int], operators: List[str]) -> int:
     return result
 
 
-def can_solve(test_value: int, numbers: List[int]) -> bool:
+def can_solve(test_value: int, numbers: list[int]) -> bool:
     """Check if we can insert operators to make the equation true.
 
     Args:
@@ -77,7 +75,7 @@ def can_solve(test_value: int, numbers: List[int]) -> bool:
     return False
 
 
-def solve(data: List[str]) -> int:
+def solve(data: list[str]) -> int:
     """Solve the bridge repair problem.
 
     Args:

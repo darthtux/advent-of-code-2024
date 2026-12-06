@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Solve Day 8, Part 2: Resonant Collinearity."""
 
-from typing import Dict, List, Set, Tuple
 
-
-def parse_grid(data: List[str]) -> Tuple[int, int, Dict[str, List[Tuple[int, int]]]]:
+def parse_grid(data: list[str]) -> tuple[int, int, dict[str, list[tuple[int, int]]]]:
     """Parse the grid and return dimensions and antenna positions.
 
     Args:
@@ -16,7 +14,7 @@ def parse_grid(data: List[str]) -> Tuple[int, int, Dict[str, List[Tuple[int, int
     rows = len(data)
     cols = len(data[0]) if rows > 0 else 0
 
-    antennas: Dict[str, List[Tuple[int, int]]] = {}
+    antennas: dict[str, list[tuple[int, int]]] = {}
     for r, row in enumerate(data):
         for c, cell in enumerate(row):
             if cell != ".":
@@ -30,8 +28,8 @@ def parse_grid(data: List[str]) -> Tuple[int, int, Dict[str, List[Tuple[int, int
 def find_antinodes(
     rows: int,
     cols: int,
-    antennas: Dict[str, List[Tuple[int, int]]],
-) -> Set[Tuple[int, int]]:
+    antennas: dict[str, list[tuple[int, int]]],
+) -> set[tuple[int, int]]:
     """Find all antinode positions within the grid.
 
     For each pair of same-frequency antennas, find all antinodes that are
@@ -45,9 +43,9 @@ def find_antinodes(
     Returns:
         Set of unique antinode positions
     """
-    antinodes: Set[Tuple[int, int]] = set()
+    antinodes: set[tuple[int, int]] = set()
 
-    for frequency, positions in antennas.items():
+    for positions in antennas.values():
         if len(positions) < 2:
             continue
 
@@ -92,7 +90,7 @@ def find_antinodes(
     return antinodes
 
 
-def solve(data: List[str]) -> int:
+def solve(data: list[str]) -> int:
     """Solve the resonant collinearity problem.
 
     Args:

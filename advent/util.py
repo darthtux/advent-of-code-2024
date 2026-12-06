@@ -11,7 +11,7 @@ def readInput():
 
 
 # simple function to write output to file
-def writeOutput(output: []):
+def writeOutput(output: list[str]):
     with open("output.txt", "w") as oFile:
         oFile.writelines(line + "\n" for line in output)
     return True

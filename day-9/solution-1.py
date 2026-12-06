@@ -2,7 +2,6 @@
 """Solve Day 9, Part 1: Disk Fragmenter."""
 
 import argparse
-from collections import Counter
 
 
 def parse_disk_map(disk_map: str) -> list:

@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 """Solve Day 6, Part 2: Guard Gallivant - Loop Detection."""
 
-from typing import Optional, Set, Tuple
 
-
-def parse_grid(data: list[str]) -> tuple[Tuple[int, int], str, list[list[str]]]:
+def parse_grid(data: list[str]) -> tuple[tuple[int, int], str, list[list[str]]]:
     """Parse the input grid and return guard position, direction, and grid.
 
     Returns:
         tuple of (row, col), direction, and 2D grid
     """
     grid = [list(line) for line in data]
-    guard_pos = None
-    direction = None
+    guard_pos: tuple[int, int] | None = None
+    direction: str | None = None
 
     for r, row in enumerate(grid):
         for c, cell in enumerate(row):
@@ -23,6 +21,9 @@ def parse_grid(data: list[str]) -> tuple[Tuple[int, int], str, list[list[str]]]:
         if guard_pos:
             break
 
+    assert guard_pos is not None and direction is not None, (
+        "Guard position not found in grid"
+    )
     return guard_pos, direction, grid
 
 
@@ -33,7 +34,7 @@ def turn_right(direction: str) -> str:
     return order[(idx + 1) % 4]
 
 
-def move_forward(pos: Tuple[int, int], direction: str) -> Tuple[int, int]:
+def move_forward(pos: tuple[int, int], direction: str) -> tuple[int, int]:
     """Move one step forward based on direction."""
     row, col = pos
     if direction == "^":
@@ -48,11 +49,11 @@ def move_forward(pos: Tuple[int, int], direction: str) -> Tuple[int, int]:
 
 
 def simulate_patrol(
-    guard_pos: Tuple[int, int],
+    guard_pos: tuple[int, int],
     direction: str,
     grid: list[list[str]],
-    obstacle_pos: Optional[Tuple[int, int]],
-) -> tuple[bool, Set[Tuple[int, int]]]:
+    obstacle_pos: tuple[int, int] | None,
+) -> tuple[bool, set[tuple[int, int]]]:
     """Simulate guard patrol with optional additional obstacle.
 
     Returns:
@@ -62,8 +63,8 @@ def simulate_patrol(
     cols = len(grid[0]) if rows > 0 else 0
 
     # Track (position, direction) pairs to detect loops
-    seen: Set[Tuple[int, int, str]] = set()
-    visited: Set[Tuple[int, int]] = {guard_pos}
+    seen: set[tuple[int, int, str]] = set()
+    visited: set[tuple[int, int]] = {guard_pos}
 
     current_pos = guard_pos
     current_dir = direction
